@@ -25,7 +25,7 @@ func _ready() -> void:
 	$"../../TheEnd".hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_pressed("interact") && !ready_to_move:
 		ready_to_move = true
 	

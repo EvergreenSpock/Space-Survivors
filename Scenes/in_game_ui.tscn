@@ -1,9 +1,12 @@
-[gd_scene load_steps=5 format=3 uid="uid://1vgdwg5khlid"]
+[gd_scene load_steps=8 format=3 uid="uid://1vgdwg5khlid"]
 
 [ext_resource type="Script" uid="uid://biccclhr65g2j" path="res://Scripts/level.gd" id="1_5x6se"]
 [ext_resource type="Script" uid="uid://co7e3l7taxgi2" path="res://Scenes/exp.gd" id="2_ey7ub"]
 [ext_resource type="Script" uid="uid://dcdh8vfca210k" path="res://Scenes/score.gd" id="3_gtfj6"]
+[ext_resource type="Texture2D" uid="uid://b71m0ieqq5f6g" path="res://Blue menu assets/snow-puppy.png" id="4_2ovgp"]
 [ext_resource type="Script" uid="uid://jsq0ekqg271w" path="res://Scenes/dating_sim_toggle.gd" id="4_t3gp5"]
+[ext_resource type="Texture2D" uid="uid://dp5l4q5hnka1f" path="res://Blue menu assets/bear.jpg" id="6_dfbn1"]
+[ext_resource type="Texture2D" uid="uid://b5fwmh6wtaoif" path="res://Blue menu assets/Blaine-removebg-preview.png" id="6_dwyif"]
 
 [node name="InGameUI" type="Control"]
 layout_mode = 3
@@ -73,6 +76,21 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Press Enter to retry."
+
+[node name="Snow-puppy" type="Sprite2D" parent="Retry"]
+position = Vector2(244, 629.729)
+scale = Vector2(0.775974, 0.775974)
+texture = ExtResource("4_2ovgp")
+
+[node name="Bear" type="Sprite2D" parent="Retry"]
+position = Vector2(1277, 155)
+scale = Vector2(0.688079, 0.114043)
+texture = ExtResource("6_dfbn1")
+
+[node name="Blaine-removebg-preview" type="Sprite2D" parent="Retry"]
+position = Vector2(272, 531)
+scale = Vector2(0.613248, 0.613248)
+texture = ExtResource("6_dwyif")
 
 [node name="DatingSimToggle" type="Button" parent="."]
 custom_minimum_size = Vector2(200, 100)

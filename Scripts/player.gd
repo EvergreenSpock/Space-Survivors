@@ -34,6 +34,7 @@ var can_fire := true
 @onready var gunBarrel2 = $"Pivot/Pew Pew 2/RayCast3D"
 
 signal health_depleted(max_health, remaining)
+signal collision_check(collision_info)
 
 # The last movement or aim direction input by the player
 
@@ -44,9 +45,12 @@ func _ready():
 	max_health = 150 #+ Global.max_health_upgrade
 	health = 150
 	shield = 75
-
-func _physics_process(_delta):
+func _physics_process(delta):
 	look_at_cursor()
+	#var collision_info = move_and_collide(velocity * delta, 0, player)
+	#if collision_info:
+		#print(collision_info)
+		#collision_check.emit(collision_info)
 	var direction = Vector3.ZERO
 	if Input.is_action_pressed("move_right"):
 		direction.x += 1
@@ -183,3 +187,7 @@ func look_at_cursor():
 	target_position.y = $Pivot.global_position.y
 	# Now look only in the horizontal plane
 	$Pivot.look_at(target_position, Vector3.UP)
+
+
+func _on_ship_collision_check(collision_info: Variant) -> void:
+		apply_damage(10)

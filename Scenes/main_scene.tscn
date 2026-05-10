@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://bt2urfpnm2ffx"]
+[gd_scene load_steps=20 format=3 uid="uid://bt2urfpnm2ffx"]
 
 [ext_resource type="PackedScene" uid="uid://c6u5ykn5w58he" path="res://Scenes/player.tscn" id="1_52fb6"]
 [ext_resource type="Texture2D" uid="uid://bejqxhj4aasnp" path="res://Scenes/panorama_image.png" id="2_6l7je"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bfnmqua8qf7mo" path="res://Scenes/dating_sim.tscn" id="8_drdnd"]
 [ext_resource type="Script" uid="uid://b501v7kgpx7xt" path="res://Scenes/enemy_spawner.gd" id="8_huasi"]
 [ext_resource type="Script" uid="uid://orng25oxuwny" path="res://Scenes/dating_sim.gd" id="9_ioaeq"]
+[ext_resource type="PackedScene" uid="uid://c1j1plyrcsvr3" path="res://Scenes/fast_enemy_ship.tscn" id="14_7ewk0"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_jv6wh"]
 panorama = ExtResource("2_6l7je")
@@ -75,6 +76,7 @@ shape = SubResource("BoxShape3D_6l7je")
 [node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 visible = false
+layers = 0
 mesh = SubResource("BoxMesh_6l7je")
 skeleton = NodePath("../GroundCollision")
 
@@ -88,5 +90,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55674, -1.01817, -16.503)
 transform = Transform3D(12.5699, 0, 0, 0, 25.3539, 0, 0, 0, 10.9565, -1000, 2, 1000)
 script = ExtResource("8_huasi")
 enemy_scene = ExtResource("5_iacmt")
+enemy_scene2 = ExtResource("14_7ewk0")
+
+[node name="ship" parent="." instance=ExtResource("14_7ewk0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2824, 31.172)
 
 [connection signal="health_depleted" from="Player" to="Player/PlayerCamera/HealthBar" method="_on_player_health_depleted"]
+[connection signal="health_depleted" from="Player" to="ship" method="_on_player_health_depleted"]
+[connection signal="collision_check" from="ship" to="Player" method="_on_ship_collision_check"]

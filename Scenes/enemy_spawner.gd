@@ -1,6 +1,7 @@
 extends Node3D
 
 @export var enemy_scene: PackedScene
+@export var enemy_scene2: PackedScene
 @export var spawn_interval: float = 2.0
 @export var spawn_radius: float = 200.0
 @export var max_enemies: int = 10
@@ -36,21 +37,26 @@ func spawn_enemy():
 		return
 
 	var enemy = enemy_scene.instantiate()
+	var enemy2 = enemy_scene2.instantiate()
 	var offset = Vector3(
 		randf_range(-spawn_radius, spawn_radius),
 		2.0,
 		randf_range(-spawn_radius, spawn_radius)
 	)
-
-	var spawn_position = player.global_position + offset
-	enemy.global_position = spawn_position
-
+	
 	var enemy_container = get_tree().get_current_scene().get_node("EnemyContainer")
+	var spawn_position = player.global_position + offset
+	var spawn_position2 = player.global_position + offset * 2
+	enemy.global_position = spawn_position
+	enemy2.global_position = spawn_position2
+
 	if not enemy_container:
 		push_error("EnemyContainer not found!")
 		return
 
 	enemy_container.add_child(enemy)
+	enemy_container.add_child(enemy2)
 	current_enemies.append(enemy)
+	current_enemies.append(enemy2)
 	#enemy.global_position = spawn_position
 	#print("Enemy initial position (pre-add): ", spawn_position)
